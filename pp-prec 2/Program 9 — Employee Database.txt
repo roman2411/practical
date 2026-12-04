@@ -1,0 +1,43 @@
+Program 9 — Employee Database 
+The journal requires an employee table in the LYBCA database with Empid, Ename, Deptcode, 
+Joining date, and Gender. 
+Step 1 — Create Database 
+Run this in phpMyAdmin → SQL: 
+CREATE DATABASE LYBCA; 
+Then select LYBCA and run: 
+CREATE TABLE employee 
+( 
+    Empid INT(3) PRIMARY KEY, 
+    Ename VARCHAR(35), 
+    Deptcode CHAR(1), 
+    JoiningDate DATE, 
+    Gender CHAR(1) 
+); 
+Department Codes 
+A = Admin 
+S = Sales 
+F = Finance 
+Gender Codes 
+
+M = Male 
+F = Female 
+Common Database Connection 
+Create: 
+db.php 
+<?php 
+ 
+$conn = mysqli_connect( 
+    "localhost", 
+    "root", 
+    "", 
+    "LYBCA" 
+); 
+ 
+if (!$conn) { 
+ 
+    die("Database connection failed: " . mysqli_connect_error()); 
+ 
+} 
+ 
+?> 
+If your MySQL password is different, replace the empty password "".

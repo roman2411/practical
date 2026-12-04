@@ -1,0 +1,95 @@
+Program 7 — Profile Picture Upload 
+The program requires enrolment number and profile picture, with the picture renamed using the 
+enrolment number and stored in the htdocs/images folder. 
+Folder Structure 
+For XAMPP: 
+htdocs 
+│ 
+
+├── program7 
+│   ├── index.html 
+│   └── upload.php 
+│ 
+└── images 
+Create the images folder inside htdocs. 
+index.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Profile Picture Upload</title> 
+</head> 
+<body> 
+ 
+<h2>Student Profile Picture</h2> 
+ 
+<form method="post" 
+      action="upload.php" 
+      enctype="multipart/form-data"> 
+ 
+    <label>Enrolment Number:</label> 
+    <input type="text" name="enrolment" required> 
+ 
+    <br><br> 
+ 
+    <label>Profile Picture:</label> 
+    <input type="file" 
+           name="profile" 
+           accept="image/*" 
+           required> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Upload"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+upload.php 
+<?php 
+ 
+$enrolment = $_POST['enrolment']; 
+ 
+$fileName = $_FILES['profile']['name']; 
+$fileTmpName = $_FILES['profile']['tmp_name']; 
+$fileError = $_FILES['profile']['error']; 
+ 
+if ($fileError == 0) { 
+ 
+
+    // Get original file extension 
+    $extension = pathinfo($fileName, PATHINFO_EXTENSION); 
+ 
+    // New file name 
+    $newFileName = $enrolment . "." . $extension; 
+ 
+    // Destination folder 
+    $destination = "C:/xampp/htdocs/images/" . $newFileName; 
+ 
+    // Move uploaded file 
+    if (move_uploaded_file($fileTmpName, $destination)) { 
+ 
+        echo "<h2>Profile picture uploaded successfully.</h2>"; 
+ 
+        echo "Enrolment Number: " . 
+             htmlspecialchars($enrolment) . "<br>"; 
+ 
+        echo "File Name: " . 
+             htmlspecialchars($newFileName); 
+ 
+    } else { 
+ 
+        echo "<h2>File upload failed.</h2>"; 
+ 
+    } 
+ 
+} else { 
+ 
+    echo "<h2>Error while uploading file.</h2>"; 
+ 
+} 
+ 
+?> 
+Important Form Attribute 
+For file upload, this is compulsory: 
+enctype="multipart/form-data"

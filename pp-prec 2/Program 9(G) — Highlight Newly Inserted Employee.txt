@@ -1,0 +1,156 @@
+9(G) Highlight Newly Inserted Employee 
+The requirement is to display records before and after insertion in separate tables and highlight 
+the inserted employee's row in pink in both tables. 
+insert_highlight.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Employee Insert</title> 
+</head> 
+
+<body> 
+ 
+<h2>Insert Employee</h2> 
+ 
+<form method="post" action="insert_highlight.php"> 
+ 
+    Employee ID: 
+    <input type="text" name="empid" required> 
+    <br><br> 
+ 
+    Employee Name: 
+    <input type="text" name="ename" required> 
+    <br><br> 
+ 
+    Department: 
+ 
+    <input type="radio" name="deptcode" value="A"> Admin 
+    <input type="radio" name="deptcode" value="S"> Sales 
+    <input type="radio" name="deptcode" value="F"> Finance 
+ 
+    <br><br> 
+ 
+    Joining Date: 
+    <input type="date" name="joiningdate" required> 
+    <br><br> 
+ 
+    Gender: 
+ 
+    <select name="gender"> 
+        <option value="M">Male</option> 
+        <option value="F">Female</option> 
+    </select> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Insert"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+insert_highlight.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$empid = $_POST['empid']; 
+$ename = $_POST['ename']; 
+$deptcode = $_POST['deptcode']; 
+$joiningdate = $_POST['joiningdate']; 
+$gender = $_POST['gender']; 
+ 
+// Get records BEFORE insertion 
+$before = mysqli_query($conn, "SELECT * FROM employee"); 
+
+ 
+// Insert new record 
+$sql = "INSERT INTO employee 
+        VALUES 
+        ('$empid','$ename','$deptcode','$joiningdate','$gender')"; 
+ 
+mysqli_query($conn, $sql); 
+ 
+// Display BEFORE table 
+echo "<h2>Records Before Inserting</h2>"; 
+ 
+echo "<table border='1' cellpadding='10'>"; 
+ 
+echo "<tr> 
+        <th>Emp ID</th> 
+        <th>Name</th> 
+        <th>Department</th> 
+        <th>Joining Date</th> 
+        <th>Gender</th> 
+      </tr>"; 
+ 
+while ($row = mysqli_fetch_assoc($before)) { 
+ 
+    echo "<tr>"; 
+ 
+    echo "<td>" . $row['Empid'] . "</td>"; 
+    echo "<td>" . $row['Ename'] . "</td>"; 
+    echo "<td>" . $row['Deptcode'] . "</td>"; 
+    echo "<td>" . $row['JoiningDate'] . "</td>"; 
+    echo "<td>" . $row['Gender'] . "</td>"; 
+ 
+    echo "</tr>"; 
+} 
+ 
+// Highlight newly inserted employee 
+echo "<tr style='background-color:pink'>"; 
+ 
+echo "<td>" . $empid . "</td>"; 
+echo "<td>" . $ename . "</td>"; 
+echo "<td>" . $deptcode . "</td>"; 
+echo "<td>" . $joiningdate . "</td>"; 
+echo "<td>" . $gender . "</td>"; 
+ 
+echo "</tr>"; 
+ 
+echo "</table>"; 
+ 
+ 
+// Display AFTER table 
+ 
+echo "<h2>Records After Inserting</h2>"; 
+ 
+$after = mysqli_query($conn, "SELECT * FROM employee"); 
+ 
+echo "<table border='1' cellpadding='10'>"; 
+ 
+echo "<tr> 
+
+        <th>Emp ID</th> 
+        <th>Name</th> 
+        <th>Department</th> 
+        <th>Joining Date</th> 
+        <th>Gender</th> 
+      </tr>"; 
+ 
+while ($row = mysqli_fetch_assoc($after)) { 
+ 
+    if ($row['Empid'] == $empid) { 
+ 
+        echo "<tr style='background-color:pink'>"; 
+ 
+    } else { 
+ 
+        echo "<tr>"; 
+ 
+    } 
+ 
+    echo "<td>" . $row['Empid'] . "</td>"; 
+    echo "<td>" . $row['Ename'] . "</td>"; 
+    echo "<td>" . $row['Deptcode'] . "</td>"; 
+    echo "<td>" . $row['JoiningDate'] . "</td>"; 
+    echo "<td>" . $row['Gender'] . "</td>"; 
+ 
+    echo "</tr>"; 
+} 
+ 
+echo "</table>"; 
+ 
+mysqli_close($conn); 
+ 
+?>

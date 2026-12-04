@@ -1,0 +1,75 @@
+Program 4 — Cookie 
+The requirement is to remember the username even after the browser is closed and reopened. The 
+cookie is valid for 1 day. 
+index.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Cookie Example</title> 
+</head> 
+<body> 
+ 
+<h2>Login Form</h2> 
+ 
+<form method="post" action="first.php"> 
+ 
+    <label>Username:</label> 
+    <input type="text" name="username" required> 
+ 
+    <br><br> 
+ 
+    <label>Password:</label> 
+    <input type="password" name="password" required> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Login"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+first.php 
+<?php 
+ 
+$username = $_POST['username']; 
+ 
+// Cookie valid for 1 day 
+setcookie("username", $username, time() + (24 * 60 * 60), "/"); 
+ 
+echo "<h2>Hello " . htmlspecialchars($username) . "</h2>"; 
+ 
+echo "<p>Your username has been stored in a cookie for 1 day.</p>"; 
+ 
+echo '<a href="second.php">Check Cookie</a>'; 
+ 
+
+?> 
+second.php 
+<?php 
+ 
+if (isset($_COOKIE['username'])) { 
+ 
+    $username = $_COOKIE['username']; 
+ 
+    echo "<h2>Hello " . htmlspecialchars($username) . 
+         ", your cookie is still active!</h2>"; 
+ 
+} else { 
+ 
+    echo "<h2>Cookie has expired or does not exist.</h2>"; 
+ 
+} 
+ 
+?> 
+How to demonstrate 
+1. Open index.html. 
+2. Enter username and password. 
+3. Submit the form. 
+4. Open second.php. 
+5. You will see: 
+Hello Mehul, your cookie is still active! 
+6. Close and reopen the browser. 
+7. Open second.php again. 
+8. The username should still be available. 
+9. After 1 day, the cookie expires.

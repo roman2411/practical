@@ -1,0 +1,120 @@
+9(C) Insert if New / Update if Existing 
+The question requires displaying the record before updating and after updating. 
+update.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Insert or Update</title> 
+</head> 
+<body> 
+ 
+<h2>Employee Details</h2> 
+ 
+<form method="post" action="update.php"> 
+ 
+    Employee ID: 
+    <input type="text" name="empid" required> 
+    <br><br> 
+ 
+    Employee Name: 
+    <input type="text" name="ename" required> 
+    <br><br> 
+ 
+    Department: 
+ 
+    <input type="radio" name="deptcode" value="A"> Admin 
+    <input type="radio" name="deptcode" value="S"> Sales 
+    <input type="radio" name="deptcode" value="F"> Finance 
+ 
+    <br><br> 
+ 
+    Joining Date: 
+    <input type="date" name="joiningdate" required> 
+    <br><br> 
+ 
+    Gender: 
+ 
+    <select name="gender"> 
+        <option value="M">Male</option> 
+        <option value="F">Female</option> 
+    </select> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Submit"> 
+
+ 
+</form> 
+ 
+</body> 
+</html> 
+update.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$empid = $_POST['empid']; 
+$ename = $_POST['ename']; 
+$deptcode = $_POST['deptcode']; 
+$joiningdate = $_POST['joiningdate']; 
+$gender = $_POST['gender']; 
+ 
+// Check record 
+$sql = "SELECT * FROM employee WHERE Empid='$empid'"; 
+ 
+$result = mysqli_query($conn, $sql); 
+ 
+if (mysqli_num_rows($result) > 0) { 
+ 
+    // Display BEFORE 
+    $row = mysqli_fetch_assoc($result); 
+ 
+    echo "<h2>Record Before Updating</h2>"; 
+ 
+    echo "Employee ID: " . $row['Empid'] . "<br>"; 
+    echo "Name: " . $row['Ename'] . "<br>"; 
+    echo "Department: " . $row['Deptcode'] . "<br>"; 
+    echo "Joining Date: " . $row['JoiningDate'] . "<br>"; 
+    echo "Gender: " . $row['Gender'] . "<br><br>"; 
+ 
+    // Update 
+    $sql = "UPDATE employee SET 
+            Ename='$ename', 
+            Deptcode='$deptcode', 
+            JoiningDate='$joiningdate', 
+            Gender='$gender' 
+            WHERE Empid='$empid'"; 
+ 
+    mysqli_query($conn, $sql); 
+ 
+    // Display AFTER 
+    $sql = "SELECT * FROM employee WHERE Empid='$empid'"; 
+ 
+    $result = mysqli_query($conn, $sql); 
+ 
+    $row = mysqli_fetch_assoc($result); 
+ 
+    echo "<h2>Record After Updating</h2>"; 
+ 
+    echo "Employee ID: " . $row['Empid'] . "<br>"; 
+
+    echo "Name: " . $row['Ename'] . "<br>"; 
+    echo "Department: " . $row['Deptcode'] . "<br>"; 
+    echo "Joining Date: " . $row['JoiningDate'] . "<br>"; 
+    echo "Gender: " . $row['Gender'] . "<br>"; 
+ 
+} else { 
+ 
+    // Insert new record 
+    $sql = "INSERT INTO employee 
+            VALUES 
+            ('$empid','$ename','$deptcode','$joiningdate','$gender')"; 
+ 
+    mysqli_query($conn, $sql); 
+ 
+    echo "<h3>New record inserted successfully.</h3>"; 
+} 
+ 
+mysqli_close($conn); 
+ 
+?>

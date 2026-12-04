@@ -1,0 +1,123 @@
+9(H) Insert If Not Existing, Otherwise 
+Display Existing Record 
+The requirement is to insert a record when it does not exist; otherwise display the existing 
+employee's details. 
+insert_or_display.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Employee Record</title> 
+</head> 
+<body> 
+ 
+<h2>Employee Details</h2> 
+ 
+
+<form method="post" action="insert_or_display.php"> 
+ 
+    Employee ID: 
+    <input type="text" name="empid" required> 
+    <br><br> 
+ 
+    Employee Name: 
+    <input type="text" name="ename" required> 
+    <br><br> 
+ 
+    Department: 
+ 
+    <input type="radio" name="deptcode" value="A"> Admin 
+    <input type="radio" name="deptcode" value="S"> Sales 
+    <input type="radio" name="deptcode" value="F"> Finance 
+ 
+    <br><br> 
+ 
+    Joining Date: 
+    <input type="date" name="joiningdate" required> 
+    <br><br> 
+ 
+    Gender: 
+ 
+    <select name="gender"> 
+ 
+        <option value="M">Male</option> 
+        <option value="F">Female</option> 
+ 
+    </select> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Submit"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+insert_or_display.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$empid = $_POST['empid']; 
+$ename = $_POST['ename']; 
+$deptcode = $_POST['deptcode']; 
+$joiningdate = $_POST['joiningdate']; 
+$gender = $_POST['gender']; 
+ 
+$sql = "SELECT * FROM employee 
+        WHERE Empid='$empid'"; 
+ 
+$result = mysqli_query($conn, $sql); 
+
+ 
+if (mysqli_num_rows($result) > 0) { 
+ 
+    // Existing record 
+    $row = mysqli_fetch_assoc($result); 
+ 
+    echo "<h2>Record Already Exists</h2>"; 
+ 
+    echo "<table border='1' cellpadding='10'>"; 
+ 
+    echo "<tr>"; 
+    echo "<th>Employee ID</th>"; 
+    echo "<th>Name</th>"; 
+    echo "<th>Department</th>"; 
+    echo "<th>Joining Date</th>"; 
+    echo "<th>Gender</th>"; 
+    echo "</tr>"; 
+ 
+    echo "<tr>"; 
+ 
+    echo "<td>" . $row['Empid'] . "</td>"; 
+    echo "<td>" . $row['Ename'] . "</td>"; 
+    echo "<td>" . $row['Deptcode'] . "</td>"; 
+    echo "<td>" . $row['JoiningDate'] . "</td>"; 
+    echo "<td>" . $row['Gender'] . "</td>"; 
+ 
+    echo "</tr>"; 
+ 
+    echo "</table>"; 
+ 
+} else { 
+ 
+    // Insert new record 
+    $sql = "INSERT INTO employee 
+            VALUES 
+            ('$empid','$ename','$deptcode', 
+             '$joiningdate','$gender')"; 
+ 
+    if (mysqli_query($conn, $sql)) { 
+ 
+        echo "<h3>New employee record inserted successfully.</h3>"; 
+ 
+    } else { 
+ 
+        echo "Error: " . mysqli_error($conn); 
+ 
+    } 
+ 
+} 
+ 
+mysqli_close($conn); 
+ 
+?>

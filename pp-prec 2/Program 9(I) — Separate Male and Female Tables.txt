@@ -1,0 +1,102 @@
+9(I) Separate Male and Female Tables 
+The question requires two separate tables—one for male employees and another for female 
+employees—with summary counts. 
+gender_tables.php 
+<?php 
+ 
+include "db.php"; 
+ 
+// Male employees 
+$male = mysqli_query( 
+    $conn, 
+    "SELECT * FROM employee WHERE Gender='M'" 
+); 
+ 
+echo "<h2>Male Employees</h2>"; 
+ 
+echo "<table border='1' cellpadding='10'>"; 
+ 
+echo "<tr> 
+        <th>Employee ID</th> 
+        <th>Name</th> 
+        <th>Department</th> 
+        <th>Joining Date</th> 
+        <th>Gender</th> 
+      </tr>"; 
+ 
+$maleCount = 0; 
+ 
+while ($row = mysqli_fetch_assoc($male)) { 
+ 
+    echo "<tr>"; 
+ 
+    echo "<td>" . $row['Empid'] . "</td>"; 
+    echo "<td>" . $row['Ename'] . "</td>"; 
+    echo "<td>" . $row['Deptcode'] . "</td>"; 
+    echo "<td>" . $row['JoiningDate'] . "</td>"; 
+    echo "<td>" . $row['Gender'] . "</td>"; 
+ 
+    echo "</tr>"; 
+ 
+    $maleCount++; 
+} 
+ 
+echo "</table>"; 
+ 
+echo "<h3>Total Male Employees: " . 
+     $maleCount . "</h3>"; 
+ 
+ 
+// Female employees 
+$female = mysqli_query( 
+
+    $conn, 
+    "SELECT * FROM employee WHERE Gender='F'" 
+); 
+ 
+echo "<h2>Female Employees</h2>"; 
+ 
+echo "<table border='1' cellpadding='10'>"; 
+ 
+echo "<tr> 
+        <th>Employee ID</th> 
+        <th>Name</th> 
+        <th>Department</th> 
+        <th>Joining Date</th> 
+        <th>Gender</th> 
+      </tr>"; 
+ 
+$femaleCount = 0; 
+ 
+while ($row = mysqli_fetch_assoc($female)) { 
+ 
+    echo "<tr>"; 
+ 
+    echo "<td>" . $row['Empid'] . "</td>"; 
+    echo "<td>" . $row['Ename'] . "</td>"; 
+    echo "<td>" . $row['Deptcode'] . "</td>"; 
+    echo "<td>" . $row['JoiningDate'] . "</td>"; 
+    echo "<td>" . $row['Gender'] . "</td>"; 
+ 
+    echo "</tr>"; 
+ 
+    $femaleCount++; 
+} 
+ 
+echo "</table>"; 
+ 
+echo "<h3>Total Female Employees: " . 
+     $femaleCount . "</h3>"; 
+ 
+ 
+// Summary 
+echo "<h2>Summary</h2>"; 
+ 
+echo "Male Employees: " . $maleCount . "<br>"; 
+echo "Female Employees: " . $femaleCount . "<br>"; 
+echo "Total Employees: " . 
+     ($maleCount + $femaleCount); 
+ 
+mysqli_close($conn); 
+ 
+?>

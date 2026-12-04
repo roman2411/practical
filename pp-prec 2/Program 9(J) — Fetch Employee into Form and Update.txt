@@ -1,0 +1,164 @@
+9(J) Fetch Employee into Form and Update 
+The question requires entering employee ID, fetching the employee record into an HTML form, 
+allowing changes except Employee ID, and updating the database. 
+edit.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Edit Employee</title> 
+</head> 
+<body> 
+ 
+<h2>Search Employee</h2> 
+ 
+<form method="post" action="edit.php"> 
+ 
+    Employee ID: 
+    <input type="text" name="empid" required> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Search"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+edit.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$empid = $_POST['empid']; 
+ 
+$sql = "SELECT * FROM employee 
+        WHERE Empid='$empid'"; 
+ 
+$result = mysqli_query($conn, $sql); 
+ 
+if (mysqli_num_rows($result) > 0) { 
+ 
+    $row = mysqli_fetch_assoc($result); 
+ 
+?> 
+ 
+<h2>Edit Employee Details</h2> 
+ 
+<form method="post" action="save.php"> 
+ 
+    Employee ID: 
+
+ 
+    <input type="text" 
+           name="empid" 
+           value="<?php echo $row['Empid']; ?>" 
+           readonly> 
+ 
+    <br><br> 
+ 
+    Employee Name: 
+ 
+    <input type="text" 
+           name="ename" 
+           value="<?php echo $row['Ename']; ?>"> 
+ 
+    <br><br> 
+ 
+    Department: 
+ 
+    <input type="radio" 
+           name="deptcode" 
+           value="A" 
+           <?php if ($row['Deptcode'] == 'A') echo "checked"; ?>> 
+    Admin 
+ 
+    <input type="radio" 
+           name="deptcode" 
+           value="S" 
+           <?php if ($row['Deptcode'] == 'S') echo "checked"; ?>> 
+    Sales 
+ 
+    <input type="radio" 
+           name="deptcode" 
+           value="F" 
+           <?php if ($row['Deptcode'] == 'F') echo "checked"; ?>> 
+    Finance 
+ 
+    <br><br> 
+ 
+    Joining Date: 
+ 
+    <input type="date" 
+           name="joiningdate" 
+           value="<?php echo $row['JoiningDate']; ?>"> 
+ 
+    <br><br> 
+ 
+    Gender: 
+ 
+    <select name="gender"> 
+ 
+        <option value="M" 
+        <?php if ($row['Gender'] == 'M') echo "selected"; ?>> 
+        Male 
+        </option> 
+ 
+        <option value="F" 
+        <?php if ($row['Gender'] == 'F') echo "selected"; ?>> 
+
+        Female 
+        </option> 
+ 
+    </select> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Update"> 
+ 
+</form> 
+ 
+<?php 
+ 
+} else { 
+ 
+    echo "<h3>Employee record not found.</h3>"; 
+ 
+} 
+ 
+mysqli_close($conn); 
+ 
+?> 
+save.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$empid = $_POST['empid']; 
+$ename = $_POST['ename']; 
+$deptcode = $_POST['deptcode']; 
+$joiningdate = $_POST['joiningdate']; 
+$gender = $_POST['gender']; 
+ 
+$sql = "UPDATE employee SET 
+ 
+        Ename='$ename', 
+        Deptcode='$deptcode', 
+        JoiningDate='$joiningdate', 
+        Gender='$gender' 
+ 
+        WHERE Empid='$empid'"; 
+ 
+if (mysqli_query($conn, $sql)) { 
+ 
+    echo "<h3>Employee record updated successfully.</h3>"; 
+ 
+} else { 
+ 
+    echo "Error: " . mysqli_error($conn); 
+ 
+} 
+ 
+mysqli_close($conn); 
+ 
+
+?>

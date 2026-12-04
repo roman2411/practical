@@ -1,0 +1,65 @@
+Program 1 — Temperature Difference 
+Question: Read 6 AM and 6 PM temperatures using an HTML form. Find the absolute 
+difference, check whether both are integers, and round the first temperature to 2 decimal places. 
+index.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Temperature</title> 
+</head> 
+<body> 
+ 
+<h2>Temperature Calculation</h2> 
+ 
+<form method="post" action="temperature.php"> 
+ 
+    <label>Temperature at 6 AM:</label> 
+    <input type="text" name="temp1" required> 
+    <br><br> 
+ 
+    <label>Temperature at 6 PM:</label> 
+    <input type="text" name="temp2" required> 
+    <br><br> 
+ 
+    <input type="submit" value="Calculate"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+temperature.php 
+<?php 
+ 
+$temp1 = $_POST['temp1']; 
+$temp2 = $_POST['temp2']; 
+ 
+// Absolute difference 
+$difference = abs($temp1 - $temp2); 
+ 
+// Check whether temperatures are integers 
+if (filter_var($temp1, FILTER_VALIDATE_INT) !== false) { 
+    $check1 = "6 AM temperature is an integer."; 
+} else { 
+    $check1 = "6 AM temperature is not an integer."; 
+
+} 
+ 
+if (filter_var($temp2, FILTER_VALIDATE_INT) !== false) { 
+    $check2 = "6 PM temperature is an integer."; 
+} else { 
+    $check2 = "6 PM temperature is not an integer."; 
+} 
+ 
+// Round first temperature to 2 decimal places 
+$roundedTemp1 = round($temp1, 2); 
+ 
+echo "<h2>Temperature Result</h2>"; 
+ 
+echo "6 AM Temperature: " . $temp1 . "<br>"; 
+echo "6 PM Temperature: " . $temp2 . "<br>"; 
+echo "Absolute Difference: " . $difference . "<br>"; 
+echo $check1 . "<br>"; 
+echo $check2 . "<br>"; 
+echo "6 AM Temperature after rounding: " . $roundedTemp1; 
+ 
+?>

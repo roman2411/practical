@@ -1,0 +1,50 @@
+9(B) Check Whether Employee Exists 
+The requirement is to read empid and display Record exists or Record does not exist. 
+check.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Check Employee</title> 
+</head> 
+<body> 
+ 
+<h2>Check Employee Record</h2> 
+ 
+<form method="post" action="check.php"> 
+ 
+    Employee ID: 
+    <input type="text" name="empid" required> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Check"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+check.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$empid = $_POST['empid']; 
+ 
+$sql = "SELECT * FROM employee WHERE Empid = '$empid'"; 
+ 
+$result = mysqli_query($conn, $sql); 
+ 
+if (mysqli_num_rows($result) > 0) { 
+ 
+    echo "<h3>Record exists</h3>"; 
+ 
+} else { 
+ 
+    echo "<h3>Record does not exist</h3>"; 
+ 
+
+} 
+ 
+mysqli_close($conn); 
+ 
+?>

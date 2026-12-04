@@ -1,0 +1,127 @@
+Program 6 — Text File Handling 
+The journal requires a text file log.txt with operations for append, display/search, and delete. 
+index.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Visitor Log</title> 
+</head> 
+<body> 
+ 
+<h2>Visitor Log</h2> 
+ 
+<form method="post" action="first.php"> 
+ 
+    <label>Visitor Name:</label> 
+    <input type="text" name="name"> 
+ 
+    <br><br> 
+ 
+    <label>Select Operation:</label> 
+ 
+    <select name="operation"> 
+ 
+        <option value="append">Append</option> 
+        <option value="display">Display</option> 
+        <option value="delete">Delete File</option> 
+ 
+    </select> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Submit"> 
+ 
+
+</form> 
+ 
+</body> 
+</html> 
+first.php 
+<?php 
+ 
+$file = "log.txt"; 
+ 
+$operation = $_POST['operation']; 
+ 
+if ($operation == "append") { 
+ 
+    $name = trim($_POST['name']); 
+ 
+    if ($name != "") { 
+ 
+        // Open file in append mode 
+        $fp = fopen($file, "a"); 
+ 
+        // Write visitor name 
+        fwrite($fp, $name . PHP_EOL); 
+ 
+        fclose($fp); 
+ 
+        echo "<h3>Visitor name added successfully.</h3>"; 
+ 
+    } else { 
+ 
+        echo "<h3>Please enter visitor name.</h3>"; 
+ 
+    } 
+ 
+} elseif ($operation == "display") { 
+ 
+    if (file_exists($file)) { 
+ 
+        $fp = fopen($file, "r"); 
+ 
+        echo "<h2>Visitor List</h2>"; 
+ 
+        echo "<table border='1' cellpadding='10'>"; 
+        echo "<tr><th>No.</th><th>Visitor Name</th></tr>"; 
+ 
+        $count = 1; 
+ 
+        while (($line = fgets($fp)) !== false) { 
+ 
+            echo "<tr>"; 
+            echo "<td>" . $count . "</td>"; 
+            echo "<td>" . htmlspecialchars(trim($line)) . "</td>"; 
+            echo "</tr>"; 
+ 
+            $count++; 
+
+        } 
+ 
+        echo "</table>"; 
+ 
+        fclose($fp); 
+ 
+    } else { 
+ 
+        echo "<h3>Log file does not exist.</h3>"; 
+ 
+    } 
+ 
+} elseif ($operation == "delete") { 
+ 
+    if (file_exists($file)) { 
+ 
+        unlink($file); 
+ 
+        echo "<h3>Log file deleted successfully.</h3>"; 
+ 
+    } else { 
+ 
+        echo "<h3>Log file does not exist.</h3>"; 
+ 
+    } 
+ 
+} 
+ 
+?> 
+File modes used 
+Mode 
+Meaning 
+r 
+Read 
+w 
+Write and overwrite 
+a 
+Append without deleting existing data

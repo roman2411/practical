@@ -1,0 +1,148 @@
+Program 8 — Student Result Using OOP 
+The journal specifically requires a Student class with public properties, constructor, private 
+calc() and res() methods, private result properties, and public disp() method. 
+student.php 
+<?php 
+ 
+class Student 
+{ 
+
+    // Public properties 
+    public $enrolment_no; 
+    public $name; 
+    public $marks; 
+ 
+    // Private properties 
+    private $total; 
+    private $perc; 
+    private $result; 
+ 
+    // Constructor 
+    public function __construct($enrolment_no, $name, $marks) 
+    { 
+        $this->enrolment_no = $enrolment_no; 
+        $this->name = $name; 
+        $this->marks = $marks; 
+    } 
+ 
+    // Calculate total and percentage 
+    private function calc() 
+    { 
+        $this->total = array_sum($this->marks); 
+ 
+        $this->perc = $this->total / 5; 
+    } 
+ 
+    // Calculate result 
+    private function res() 
+    { 
+        $this->result = "PASS"; 
+ 
+        // If any subject mark is less than 35 
+        foreach ($this->marks as $mark) { 
+ 
+            if ($mark < 35) { 
+ 
+                $this->result = "FAIL"; 
+                break; 
+ 
+            } 
+        } 
+    } 
+ 
+    // Display student information 
+    public function disp() 
+    { 
+        // Call private methods 
+        $this->calc(); 
+        $this->res(); 
+ 
+        echo "<h2>Student Result</h2>"; 
+ 
+        echo "<table border='1' cellpadding='10'>"; 
+ 
+        echo "<tr>"; 
+        echo "<th>Enrolment No.</th>"; 
+        echo "<td>" . htmlspecialchars($this->enrolment_no) . "</td>"; 
+
+        echo "</tr>"; 
+ 
+        echo "<tr>"; 
+        echo "<th>Name</th>"; 
+        echo "<td>" . htmlspecialchars($this->name) . "</td>"; 
+        echo "</tr>"; 
+ 
+        echo "<tr>"; 
+        echo "<th>Subject 1</th>"; 
+        echo "<td>" . $this->marks[0] . "</td>"; 
+        echo "</tr>"; 
+ 
+        echo "<tr>"; 
+        echo "<th>Subject 2</th>"; 
+        echo "<td>" . $this->marks[1] . "</td>"; 
+        echo "</tr>"; 
+ 
+        echo "<tr>"; 
+        echo "<th>Subject 3</th>"; 
+        echo "<td>" . $this->marks[2] . "</td>"; 
+        echo "</tr>"; 
+ 
+        echo "<tr>"; 
+        echo "<th>Subject 4</th>"; 
+        echo "<td>" . $this->marks[3] . "</td>"; 
+        echo "</tr>"; 
+ 
+        echo "<tr>"; 
+        echo "<th>Subject 5</th>"; 
+        echo "<td>" . $this->marks[4] . "</td>"; 
+        echo "</tr>"; 
+ 
+        echo "<tr>"; 
+        echo "<th>Total</th>"; 
+        echo "<td>" . $this->total . "</td>"; 
+        echo "</tr>"; 
+ 
+        echo "<tr>"; 
+        echo "<th>Percentage</th>"; 
+        echo "<td>" . $this->perc . "%</td>"; 
+        echo "</tr>"; 
+ 
+        echo "<tr>"; 
+        echo "<th>Result</th>"; 
+        echo "<td>" . $this->result . "</td>"; 
+        echo "</tr>"; 
+ 
+        echo "</table>"; 
+    } 
+} 
+ 
+ 
+// Create object 
+$student = new Student( 
+    "SPU001", 
+    "Rahul Patel", 
+    array(78, 85, 69, 72, 88) 
+
+); 
+ 
+// Display result 
+$student->disp(); 
+ 
+?> 
+OOP concepts used 
+• 
+Class 
+• 
+Object 
+• 
+Public properties 
+• 
+Private properties 
+• 
+Constructor 
+• 
+Private methods 
+• 
+Public method 
+• 
+Encapsulation

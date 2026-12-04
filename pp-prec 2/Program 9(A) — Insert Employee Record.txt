@@ -1,0 +1,78 @@
+9(A) Insert Employee Record 
+The journal requires an HTML form to read employee details and insert them into the table. 
+insert.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Insert Employee</title> 
+</head> 
+<body> 
+ 
+<h2>Employee Registration</h2> 
+ 
+<form method="post" action="insert.php"> 
+ 
+    Employee ID: 
+    <input type="text" name="empid" required> 
+    <br><br> 
+ 
+    Employee Name: 
+    <input type="text" name="ename" required> 
+
+    <br><br> 
+ 
+    Department: 
+    <input type="radio" name="deptcode" value="A"> Admin 
+    <input type="radio" name="deptcode" value="S"> Sales 
+    <input type="radio" name="deptcode" value="F"> Finance 
+    <br><br> 
+ 
+    Joining Date: 
+    <input type="date" name="joiningdate" required> 
+    <br><br> 
+ 
+    Gender: 
+    <select name="gender"> 
+ 
+        <option value="M">Male</option> 
+        <option value="F">Female</option> 
+ 
+    </select> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Insert"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+insert.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$empid = $_POST['empid']; 
+$ename = $_POST['ename']; 
+$deptcode = $_POST['deptcode']; 
+$joiningdate = $_POST['joiningdate']; 
+$gender = $_POST['gender']; 
+ 
+$sql = "INSERT INTO employee 
+        VALUES 
+        ('$empid', '$ename', '$deptcode', '$joiningdate', '$gender')"; 
+ 
+if (mysqli_query($conn, $sql)) { 
+ 
+    echo "<h3>Employee record inserted successfully.</h3>"; 
+ 
+} else { 
+ 
+    echo "Error: " . mysqli_error($conn); 
+ 
+} 
+ 
+mysqli_close($conn); 
+
+ 
+?>

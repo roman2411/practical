@@ -1,0 +1,39 @@
+9(D) Display First Record — Form Layout 
+The question asks to fetch the first employee record and display it in form layout. 
+firstrecord.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$sql = "SELECT * FROM employee LIMIT 1"; 
+ 
+$result = mysqli_query($conn, $sql); 
+ 
+if (mysqli_num_rows($result) > 0) { 
+ 
+    $row = mysqli_fetch_assoc($result); 
+ 
+    echo "<h2>First Employee Record</h2>"; 
+ 
+    echo "Employee ID: " . $row['Empid'] . "<br><br>"; 
+ 
+    echo "Employee Name: " . 
+         $row['Ename'] . "<br><br>"; 
+ 
+    echo "Department: " . 
+         $row['Deptcode'] . "<br><br>"; 
+ 
+    echo "Joining Date: " . 
+         $row['JoiningDate'] . "<br><br>"; 
+ 
+    echo "Gender: " . 
+
+         $row['Gender']; 
+ 
+} else { 
+ 
+    echo "No records found."; 
+ 
+} 
+ 
+?>

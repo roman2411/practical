@@ -1,0 +1,61 @@
+Program 2 — Birthdate Formatting 
+The journal asks to read the birthdate and print it in different formats using PHP date format 
+specifiers. 
+index.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Birthdate</title> 
+</head> 
+<body> 
+ 
+<h2>Birthdate Format</h2> 
+ 
+<form method="post" action="birthdate.php"> 
+ 
+    <label>Enter Birthdate:</label> 
+    <input type="date" name="birthdate" required> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Display Date"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+
+birthdate.php 
+<?php 
+ 
+$birthdate = $_POST['birthdate']; 
+ 
+$date = new DateTime($birthdate); 
+ 
+echo "<h2>Birthdate in Different Formats</h2>"; 
+ 
+echo "Format 1 (d-m-Y): " . $date->format("d-m-Y") . "<br>"; 
+echo "Format 2 (d/m/Y): " . $date->format("d/m/Y") . "<br>"; 
+echo "Format 3 (d M Y): " . $date->format("d M Y") . "<br>"; 
+echo "Format 4 (d F Y): " . $date->format("d F Y") . "<br>"; 
+echo "Format 5 (l, d F Y): " . $date->format("l, d F Y") . "<br>"; 
+echo "Format 6 (Y-m-d): " . $date->format("Y-m-d") . "<br>"; 
+ 
+?> 
+Important Date Specifiers 
+Specifier 
+Meaning 
+d 
+Day 
+m 
+Month number 
+Y 
+4-digit year 
+y 
+2-digit year 
+M 
+Short month name 
+F 
+Full month name 
+l 
+Full day name

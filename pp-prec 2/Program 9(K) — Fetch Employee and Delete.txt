@@ -1,0 +1,185 @@
+9(K) Fetch Employee and Delete 
+The journal requires entering Employee ID, displaying the employee record, providing a Delete 
+button, and deleting the record when the button is clicked. 
+delete.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Delete Employee</title> 
+</head> 
+<body> 
+ 
+<h2>Delete Employee</h2> 
+ 
+<form method="post" action="delete.php"> 
+ 
+    Employee ID: 
+    <input type="text" name="empid" required> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Search"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+delete.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$empid = $_POST['empid']; 
+ 
+$sql = "SELECT * FROM employee 
+        WHERE Empid='$empid'"; 
+ 
+$result = mysqli_query($conn, $sql); 
+ 
+if (mysqli_num_rows($result) > 0) { 
+ 
+    $row = mysqli_fetch_assoc($result); 
+ 
+    echo "<h2>Employee Details</h2>"; 
+ 
+    echo "<table border='1' cellpadding='10'>"; 
+
+ 
+    echo "<tr>"; 
+    echo "<th>Employee ID</th>"; 
+    echo "<th>Name</th>"; 
+    echo "<th>Department</th>"; 
+    echo "<th>Joining Date</th>"; 
+    echo "<th>Gender</th>"; 
+    echo "</tr>"; 
+ 
+    echo "<tr>"; 
+ 
+    echo "<td>" . $row['Empid'] . "</td>"; 
+    echo "<td>" . $row['Ename'] . "</td>"; 
+    echo "<td>" . $row['Deptcode'] . "</td>"; 
+    echo "<td>" . $row['JoiningDate'] . "</td>"; 
+    echo "<td>" . $row['Gender'] . "</td>"; 
+ 
+    echo "</tr>"; 
+ 
+    echo "</table>"; 
+ 
+    echo "<br>"; 
+ 
+    echo "<form method='post' action='confirm_delete.php'>"; 
+ 
+    echo "<input type='hidden' 
+                 name='empid' 
+                 value='" . $row['Empid'] . "'>"; 
+ 
+    echo "<input type='submit' 
+                 value='Delete Employee'>"; 
+ 
+    echo "</form>"; 
+ 
+} else { 
+ 
+    echo "<h3>Employee record not found.</h3>"; 
+ 
+} 
+ 
+mysqli_close($conn); 
+ 
+?> 
+confirm_delete.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$empid = $_POST['empid']; 
+ 
+$sql = "DELETE FROM employee 
+        WHERE Empid='$empid'"; 
+ 
+if (mysqli_query($conn, $sql)) { 
+
+ 
+    echo "<h2>Employee record deleted successfully.</h2>"; 
+ 
+} else { 
+ 
+    echo "Error: " . mysqli_error($conn); 
+ 
+} 
+ 
+mysqli_close($conn); 
+ 
+?> 
+ 
+Recommended Folder Structure 
+For easy practical execution in XAMPP, arrange the files like this: 
+C:\xampp\htdocs\ 
+│ 
+├── program1\ 
+│   ├── index.html 
+│   └── temperature.php 
+│ 
+├── program2\ 
+│   ├── index.html 
+│   └── birthdate.php 
+│ 
+├── program3\ 
+│   ├── index.html 
+│   └── college.php 
+│ 
+├── program4\ 
+│   ├── index.html 
+│   ├── first.php 
+│   └── second.php 
+│ 
+├── program5\ 
+│   ├── index.html 
+│   ├── first.php 
+│   └── second.php 
+│ 
+├── program6\ 
+│   ├── index.html 
+│   ├── first.php 
+│   └── log.txt 
+│ 
+├── program7\ 
+│   ├── index.html 
+│   └── upload.php 
+│ 
+├── program8\ 
+│   └── student.php 
+│ 
+
+├── program9\ 
+│   ├── db.php 
+│   ├── insert.html 
+│   ├── insert.php 
+│   ├── check.html 
+│   ├── check.php 
+│   ├── update.html 
+│   ├── update.php 
+│   ├── firstrecord.php 
+│   ├── firsttable.php 
+│   ├── gender.html 
+│   ├── gender.php 
+│   ├── insert_highlight.html 
+│   ├── insert_highlight.php 
+│   ├── insert_or_display.html 
+│   ├── insert_or_display.php 
+│   ├── gender_tables.php 
+│   ├── edit.html 
+│   ├── edit.php 
+│   ├── save.php 
+│   ├── delete.html 
+│   ├── delete.php 
+│   └── confirm_delete.php 
+│ 
+└── images\ 
+How to Run 
+Start Apache and MySQL in XAMPP. 
+Then open: 
+http://localhost/program1/index.html 
+For example, Program 9: 
+http://localhost/program9/insert.html 
+For database programs, first create the LYBCA database and employee table given above.

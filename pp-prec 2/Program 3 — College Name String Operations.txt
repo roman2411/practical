@@ -1,0 +1,70 @@
+Program 3 — College Name String 
+Operations 
+The program must count characters, check whether the last word is college case-insensitively, 
+and replace college with university. 
+index.html 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>College Name</title> 
+</head> 
+<body> 
+ 
+<h2>College Name</h2> 
+
+ 
+<form method="post" action="college.php"> 
+ 
+    <label>Enter College Name:</label> 
+    <input type="text" name="college" required> 
+ 
+    <br><br> 
+ 
+    <input type="submit" value="Submit"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+college.php 
+<?php 
+ 
+$college = trim($_POST['college']); 
+ 
+// Number of characters 
+$characters = strlen($college); 
+ 
+// Convert string into words 
+$words = preg_split('/\s+/', $college); 
+ 
+// Get last word 
+$lastWord = end($words); 
+ 
+echo "<h2>College Details</h2>"; 
+ 
+echo "College Name: " . $college . "<br>"; 
+echo "Number of Characters: " . $characters . "<br>"; 
+ 
+// Case-insensitive check 
+if (strcasecmp($lastWord, "college") == 0) { 
+ 
+    echo "Last word is 'college'.<br>"; 
+ 
+    // Replace last occurrence of college 
+    $newCollege = preg_replace( 
+        '/college$/i', 
+        'university', 
+        $college 
+    ); 
+ 
+    echo "After Replacement: " . $newCollege; 
+ 
+} else { 
+ 
+    echo "Last word is not 'college'.<br>"; 
+    echo "No replacement required."; 
+ 
+} 
+ 
+
+?>

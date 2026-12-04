@@ -1,0 +1,47 @@
+9(E) Display First Record — Table Layout 
+The required output is in tabular format. 
+firsttable.php 
+<?php 
+ 
+include "db.php"; 
+ 
+$sql = "SELECT * FROM employee LIMIT 1"; 
+ 
+$result = mysqli_query($conn, $sql); 
+ 
+if (mysqli_num_rows($result) > 0) { 
+ 
+    $row = mysqli_fetch_assoc($result); 
+ 
+    echo "<h2>First Employee Record</h2>"; 
+ 
+    echo "<table border='1' cellpadding='10'>"; 
+ 
+    echo "<tr>"; 
+    echo "<th>Employee ID</th>"; 
+    echo "<th>Employee Name</th>"; 
+    echo "<th>Department</th>"; 
+    echo "<th>Joining Date</th>"; 
+    echo "<th>Gender</th>"; 
+    echo "</tr>"; 
+ 
+    echo "<tr>"; 
+ 
+    echo "<td>" . $row['Empid'] . "</td>"; 
+    echo "<td>" . $row['Ename'] . "</td>"; 
+    echo "<td>" . $row['Deptcode'] . "</td>"; 
+    echo "<td>" . $row['JoiningDate'] . "</td>"; 
+    echo "<td>" . $row['Gender'] . "</td>"; 
+ 
+    echo "</tr>"; 
+ 
+    echo "</table>"; 
+ 
+} else { 
+
+ 
+    echo "No records found."; 
+ 
+} 
+ 
+?>
